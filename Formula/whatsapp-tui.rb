@@ -1,9 +1,9 @@
 class WhatsappTui < Formula
   desc "WhatsApp TUI client with vim keybindings"
   homepage "https://github.com/alkautsarf/whatsapp-tui-ts"
-  url "https://github.com/alkautsarf/whatsapp-tui-ts/releases/download/v0.7.3/whatsapp-tui-v0.7.3-source.tar.gz"
-  sha256 "534d07d7c39faa8ae9ec868a71ad303be603f60f7eabd672bef28ab7d3b06093"
-  version "0.7.3"
+  url "https://github.com/alkautsarf/whatsapp-tui-ts/releases/download/v0.7.4/whatsapp-tui-v0.7.4-source.tar.gz"
+  sha256 "48408a2386ffb9a52e84e500f86edfc7d6e2a4961c44548559272b05912999b3"
+  version "0.7.4"
   depends_on "oven-sh/bun/bun"
 
   def install
