@@ -1,13 +1,13 @@
 class Kura < Formula
   desc "EVM terminal wallet"
   homepage "https://github.com/alkautsarf/kura"
-  version "0.2.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/alkautsarf/kura/releases/download/v0.2.0/kura-v0.2.0-darwin-arm64.tar.gz"
-      sha256 "94f568b05662f77bab3e2961b48c804b7d5e47b061ad43392a1a4bb5382fed89"
+      url "https://github.com/alkautsarf/kura/releases/download/v0.2.1/kura-v0.2.1-darwin-arm64.tar.gz"
+      sha256 "d96e9135eb02ec08aea7a11414ea4d8731838094a5ab76096f799b2893d4b32a"
 
       def install
         bin.install "kura-darwin-arm64" => "kura"
@@ -18,8 +18,8 @@ class Kura < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/alkautsarf/kura/releases/download/v0.2.0/kura-v0.2.0-linux-x64.tar.gz"
-      sha256 "ff78ec302f72b32f709db2608ef913fabf891bfb3d367554e30128ed825657c1"
+      url "https://github.com/alkautsarf/kura/releases/download/v0.2.1/kura-v0.2.1-linux-x64.tar.gz"
+      sha256 "a1f464914af4d0a512c2e9d746cd25be22eb60235c49497e10dadd76e23c0d13"
 
       def install
         bin.install "kura-linux-x64" => "kura"
@@ -48,18 +48,18 @@ class Kura < Formula
   end
 
   def post_install
-    # If the user has already enrolled the daemon under brew services, force a
-    # kill-and-restart via launchctl directly. `brew services restart` from
-    # inside post_install was unreliable (kills daemon but new launch fails
-    # silently — likely env/sandbox issue with the brew subprocess). launchctl
-    # kickstart is the lower-level launchd primitive and works.
-    plist_path = "#{Dir.home}/Library/LaunchAgents/homebrew.mxcl.kura.plist"
-    if File.exist?(plist_path)
-      system "/bin/launchctl", "kickstart", "-k", "gui/#{Process.uid}/homebrew.mxcl.kura"
+    # Restart the daemon if it is enrolled under brew services. Homebrew
+    # 6.0.22+ uses the sh.brew label, older versions homebrew.mxcl. Ask launchd
+    # directly instead of looking for the plist: post_install runs with a
+    # temporary HOME, so Dir.home is not the user's home here.
+    return unless OS.mac?
+
+    %w[sh.brew.kura homebrew.mxcl.kura].each do |label|
+      break if quiet_system "/bin/launchctl", "kickstart", "-k", "gui/#{Process.uid}/#{label}"
     end
   end
 
   test do
-    assert_match "kura 0.1.24", shell_output("#{bin}/kura --version")
+    assert_match "kura #{version}", shell_output("#{bin}/kura --version")
   end
 end
