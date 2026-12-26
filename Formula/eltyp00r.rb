@@ -1,19 +1,19 @@
 class Eltyp00r < Formula
   desc "Terminal typing trainer with adaptive difficulty and AI coaching"
   homepage "https://github.com/alkautsarf/eltyp00r"
-  version "0.7.2"
+  version "0.8.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/alkautsarf/eltyp00r/releases/download/v0.7.2/eltyp00r-v0.7.2-darwin-arm64.tar.gz"
-      sha256 "6c6ae2dc4e44d4bdaaed0b3400e8d7806c4ab5d3eaf45451a6f2c1ea8beac42b"
+      url "https://github.com/alkautsarf/eltyp00r/releases/download/v0.8.0/eltyp00r-v0.8.0-darwin-arm64.tar.gz"
+      sha256 "75ba70c2a60fa58aedc50974d6b035b544609a44813a37c8726908068b0f1050"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/alkautsarf/eltyp00r/releases/download/v0.7.2/eltyp00r-v0.7.2-linux-x64.tar.gz"
-      sha256 "e8b351ac92ef3f76c4901fbd79fac5f255dca84cf8caf019f2f994757fd27732"
+      url "https://github.com/alkautsarf/eltyp00r/releases/download/v0.8.0/eltyp00r-v0.8.0-linux-x64.tar.gz"
+      sha256 "656efcf1295894aa6265bc38a246d5175706163a3ec9e6151693ff580951149d"
     end
   end
 
