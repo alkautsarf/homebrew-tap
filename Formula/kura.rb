@@ -1,13 +1,13 @@
 class Kura < Formula
   desc "EVM terminal wallet"
   homepage "https://github.com/alkautsarf/kura"
-  version "0.6.1"
+  version "0.6.3"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/alkautsarf/kura/releases/download/v0.6.1/kura-v0.6.1-darwin-arm64.tar.gz"
-      sha256 "6959ccea709f869d5f76d3f656beb5c7505a4655f01bd7d67d3fbad9431d07a6"
+      url "https://github.com/alkautsarf/kura/releases/download/v0.6.3/kura-v0.6.3-darwin-arm64.tar.gz"
+      sha256 "2cd2e091e01bca89a76c56c56de6496f0daebd07ac4cc7027d1cf8db47ae6277"
 
       def install
         bin.install "kura-darwin-arm64" => "kura"
@@ -18,8 +18,8 @@ class Kura < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/alkautsarf/kura/releases/download/v0.6.1/kura-v0.6.1-linux-x64.tar.gz"
-      sha256 "fea546b828fe03e497137c242d5c22536d7f28cef88a8d4ca22233e3027eefd8"
+      url "https://github.com/alkautsarf/kura/releases/download/v0.6.3/kura-v0.6.3-linux-x64.tar.gz"
+      sha256 "151c043984532d8748aeb95692dc04795a87dec95d38201d37f2a33d74d3eb37"
 
       def install
         bin.install "kura-linux-x64" => "kura"
